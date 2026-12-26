@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）｜AIしくみラボ</title>
+<meta name="description" content="32フィードのバランス監査を通したモデル・OSS・制作・ロボ・法規制・安全の総覧。" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）", "description": "32フィードのバランス監査を通したモデル・OSS・制作・ロボ・法規制・安全の総覧。", "datePublished": "2026-12-23", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "AIしくみラボ"}}</script>
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #0c1524;
+    --slate: #4b5565;
+    --signal: #1e40af;
+    --verify: #047857;
+    --ochre: #b45309;
+    --rule: #d8dee9;
+    --rule-strong: #0c1524;
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", Georgia, serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--signal); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Masthead */
+  .masthead {
+    background: var(--surface);
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .mast-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .mast-brand:hover { text-decoration: none; }
+  .mast-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule); }
+  .mast-brand span { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .mast-edition { font-size: 12px; color: var(--slate); }
+  .mast-nav {
+    display: flex;
+    gap: 24px;
+    padding: 11px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mast-nav a { color: var(--ink); white-space: nowrap; }
+  .mast-nav a[aria-current="page"] { color: var(--signal); border-bottom: 2px solid var(--signal); padding-bottom: 3px; }
+
+  /* Asymmetric Editorial Lead */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 40px;
+    padding: 40px 0 36px;
+    border-bottom: 2px solid var(--ink);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; } }
+  .lead-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.28;
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .lead-copy {
+    color: var(--slate);
+    margin: 0 0 24px;
+    max-width: 58ch;
+    font-size: 15px;
+  }
+
+  /* Interactive 30s AI Selector (signature moment) */
+  .diag-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--signal);
+    padding: 20px 22px;
+  }
+  .diag-head { font-weight: 700; font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+  .diag-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .diag-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .diag-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .diag-result {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .diag-result { grid-template-columns: 1fr; } }
+  .diag-pick { font-family: var(--serif); font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--signal); margin: 0 0 6px; }
+  .diag-meta { font-size: 13px; color: var(--slate); margin: 0; }
+  .diag-prompt {
+    background: var(--paper);
+    border-left: 3px solid var(--verify);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  /* Audit Ledger */
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+  }
+  .ledger-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .ledger-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .stat-lbl { font-size: 11px; color: var(--slate); }
+  .bar-row { margin-bottom: 9px; font-size: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--ink); }
+  .bar-track { height: 6px; background: #e8ecf2; }
+  .bar-fill { height: 100%; background: var(--verify); }
+
+  /* Sections */
+  section.block { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sec-sub { font-size: 13px; color: var(--slate); margin: 0; }
+
+  /* Stream filter & rows */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .f-btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--slate);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .f-btn.active { background: var(--signal); color: #fff; border-color: var(--signal); }
+  .stream-list { background: var(--surface); border: 1px solid var(--rule); }
+  .stream-row {
+    display: grid;
+    grid-template-columns: 224px 1fr 140px;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .stream-row:last-child { border-bottom: none; }
+  @media (max-width: 720px) { .stream-row { grid-template-columns: 1fr; gap: 4px; } }
+  .dom-label { font-size: 12px; font-weight: 700; color: var(--verify); }
+  .src-meta { font-size: 12px; color: var(--slate); text-align: right; }
+  @media (max-width: 720px) { .src-meta { text-align: left; } }
+
+  /* Editorial Article List */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 760px) { .art-grid { grid-template-columns: 1fr; } }
+  .art-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .art-item img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .art-item h3 { font-family: var(--serif); font-size: 19px; line-height: 1.4; margin: 0; }
+  .art-item p { margin: 0; font-size: 13.5px; color: var(--slate); }
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border: 1px solid var(--verify);
+    color: var(--verify);
+    background: #ecfdf5;
+  }
+  .badge.paid { border-color: var(--ochre); color: var(--ochre); background: #fffbeb; }
+  .badge.pr { border-color: #9f1239; color: #9f1239; background: #fff1f2; }
+
+  /* Tables & prose */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--paper); color: var(--ink); font-weight: 700; }
+
+  .prose-wrap { max-width: 760px; margin: 30px auto; background: var(--surface); border: 1px solid var(--rule); padding: 34px 36px; }
+  @media (max-width: 640px) { .prose-wrap { padding: 22px 18px; } }
+  .prose-wrap h1 { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 32px); line-height: 1.35; margin: 10px 0 18px; }
+  .prose-wrap h2 { font-family: var(--serif); font-size: 21px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .prose-wrap h3 { font-size: 16px; margin: 20px 0 8px; }
+  .prose-wrap blockquote { margin: 16px 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--ochre); font-size: 13.5px; color: var(--slate); }
+  .prose-wrap pre { background: var(--ink); color: #e2e8f0; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .prose-wrap code { background: var(--paper); padding: 1px 5px; font-size: 0.92em; }
+  .prose-wrap pre code { background: transparent; padding: 0; }
+  .prose-wrap img { max-width: 100%; height: auto; border: 1px solid var(--rule); }
+  .bread { font-size: 12px; color: var(--slate); margin-top: 20px; }
+
+  details { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+
+  footer.site-ft {
+    margin-top: 32px;
+    padding: 28px 0 36px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--slate);
+  }
+  .ft-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <div class="mast-top">
+    <a class="mast-brand" href="../index.html"><img src="../assets/icon.png" alt="AIしくみラボ"><span>AIしくみラボ</span></a>
+    <div class="mast-edition">調査更新: 2026-12-26 / 32フィード・8領域バランス監査</div>
+  </div>
+  <nav class="mast-nav" aria-label="主要ナビゲーション"><a href="../index.html">トップ</a><a href="../articles.html" aria-current="page">記事一覧</a><a href="../glossary.html">AI用語辞典</a><a href="../links.html">リンク集</a><a href="../policy.html">運営方針・PR表記</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="bread"><a href="../index.html">トップ</a> / <a href="../articles.html">記事一覧</a> / 1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）</div>
+  <article class="prose-wrap">
+    <span class="badge ">無料総覧</span>
+    <span style="font-size:12px;color:#4b5565;margin-left:8px;">確認日: 2026-12-23</span>
+    <p style="margin:14px 0;"><img src="../assets/map8.png" alt="1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）"></p>
+    <h1>【第2号】1社に偏らない！2026年12月23日の「8領域AI最新総覧」（全8分野×一次情報）</h1>
+<blockquote><strong>本記事について</strong>: 特定の大手1〜2社だけに偏らないよう、<strong>32の公式・技術・論文・国内メディアフィードから自動収集＆バイアス監査（バランススコア 100/100・最大単一企業比率 17.5%）</strong> を通した2026-12-23時点のまとめです。</blockquote>
+<blockquote><strong>プロモーション表記</strong>: 本記事には外部アフィリエイトリンクは含まれていません。今後外部リンクを追加する場合は冒頭に <code>#PR</code>（プロモーション表記）を明記します（記事末尾に当ラボ自身の有料noteガイド案内があります）。</blockquote>
+<hr>
+<h2>はじめに：AIの情報は「偏って読む」と全体像を見失います</h2>
+<p>Xやニュースアプリを見ていると、どうしても「話題になりやすい大手ラボの新モデル」ばかりが流れてきます。</p>
+<p>そこで <strong>AIしくみラボ</strong> では、毎週次の <strong>8つの領域</strong> をバランスよくチェックすることにしました。</p>
+<ol>
+<li>基盤モデル・主要ラボ</li>
+<li>AIエージェント・開発・OSS</li>
+<li>画像・動画・音声・クリエイティブ</li>
+<li>ビジネス導入・産業・副業</li>
+<li>ハードウェア・半導体・ロボティクス</li>
+<li>研究・科学・論文</li>
+<li>政策・法規制・社会・倫理</li>
+<li>セキュリティ・安全・ガバナンス</li>
+</ol>
+<p>今回は <strong>2026年12月23日</strong> に30フィード（289件→重複排除244件→バランス選定40件）から拾った、各領域の代表ニュースを1本ずつ噛み砕いてご紹介します。</p>
+<hr>
+<h2>1. 【基盤モデル】会話で3D設計「Claude 3D Builds」＆ 主要ラボの多軸化</h2>
+<p>PC Watch（2026-12-23）では、会話で3D設計や物理シミュレーションを行える <strong>Claude 3D Builds</strong> が取り上げられました。同時にOpenAIのカナダ拠点開設やGoogleのサイバー防御モデル <code>Gemini Titanium</code> など、モデル性能以外の「空間制作・拠点・特化用途」へ競争軸が広がっています。</p>
+<ul>
+<li>注意点：対象プランや地域提供条件は必ず各社公式で確認してください。</li>
+<li>出典: <a href='https://pc.watch.impress.co.jp/docs/news/2167340.html' target='_blank' rel='noopener noreferrer'>PC Watch</a> / <a href='https://openai.com/index/opening-an-openai-office-in-canada' target='_blank' rel='noopener noreferrer'>OpenAI News</a> / <a href='https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/' target='_blank' rel='noopener noreferrer'>Google AI Blog</a></li>
+</ul>
+<h2>2. 【エージェント・開発・OSS】スマホ・PC向け高速化＆自律学習エージェント</h2>
+<p>Hugging Face Blogでは、Liquid AIによる <strong>LFM3 + DFlash2</strong> でノートPCやスマホ上の動作を高速化する取り組みが紹介されました。GitHub Blogでも実行履歴から改善し続ける分析エージェントの実例が公開されています。</p>
+<ul>
+<li>注意点：「最大4.5倍高速」等は発表元の特定計測条件での値です。</li>
+<li>出典: <a href='https://huggingface.co/blog/LiquidAI/lfm3-dflash2' target='_blank' rel='noopener noreferrer'>Hugging Face Blog</a> / <a href='https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/' target='_blank' rel='noopener noreferrer'>GitHub AI &amp; ML Blog</a></li>
+</ul>
+<h2>3. 【画像・動画・音声・制作】1枚画像→3D世界「Martel」と副業販売ルール</h2>
+<p>GIGAZINEでは、1枚の画像から立方体の集合として3D世界を生成するAI <strong>Martel</strong> が紹介されました。国内のZennやnoteでは、マルチモーダルAPIゲートウェイ比較や、SUZURI・BOOTHでAIイラストを売る前の確認ルールなど、現場・副業直結の検証が活発です。</p>
+<ul>
+<li>出典: <a href='https://gigazine.net/news/20261223-martel/' target='_blank' rel='noopener noreferrer'>GIGAZINE</a> / <a href='https://zenn.dev/cnych/articles/3801e8bbb44ce9' target='_blank' rel='noopener noreferrer'>Zenn（API比較）</a> / <a href='https://note.com/okome_iiyo/n/n8562422288cb' target='_blank' rel='noopener noreferrer'>note #生成AI（販売ルール）</a></li>
+</ul>
+<h2>4. 【ビジネス導入・産業・副業】レガシー移行とエージェント運用の現実解</h2>
+<p>AWS Machine Learning Blogでは、従来のETL移行や評価基盤移行にエージェント基盤（Bedrock AgentCore）を活用する事例が公開され、AINOWでも日本での <strong>Geminiエージェント</strong> 3種類の違い・料金整理が出ています。</p>
+<ul>
+<li>注意点：クラウド事業者の事例はベンダー公表ケースとして読み、費用対効果は自社条件で再計算しましょう。</li>
+<li>出典: <a href='https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/' target='_blank' rel='noopener noreferrer'>AWS ML Blog</a> / <a href='https://ainow.ai/2026/12/22/278726/' target='_blank' rel='noopener noreferrer'>AINOW</a></li>
+</ul>
+<h2>5. 【ハード・半導体・ロボ】店頭の人型ロボット実証と閉ループ制御研究</h2>
+<p>国内ではエディオン店頭で人型ロボットを実証配置する動きが報じられ、研究側でも <code>arXiv cs.RO</code> やNVIDIAブログで物理世界・シミュレーション上のエージェント制御論文が連日出ています。</p>
+<ul>
+<li>出典: <a href='https://www.itmedia.co.jp/business/articles/2612/23/news079.html' target='_blank' rel='noopener noreferrer'>ITmedia ビジネス</a> / <a href='https://arxiv.org/abs/2612.37685v1' target='_blank' rel='noopener noreferrer'>arXiv cs.RO</a> / <a href='https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck' target='_blank' rel='noopener noreferrer'>Hugging Face / NVIDIA</a></li>
+</ul>
+<h2>6. 【研究・科学・論文】バグ検出・安全推論と「現場科学者の見直し」</h2>
+<p>OpenAIの <code>Voyager</code> や、<code>arXiv</code> のコンパイラバグ検出（FARM）・安全推論組み込み（PurpAgent）が登場する一方、MIT Technology Reviewは生物学分野の慎重な見方も報じています。</p>
+<ul>
+<li>注意点：arXiv論文は査読前プレプリントのため「研究段階」と区別して読むのが基本です。</li>
+<li>出典: <a href='https://openai.com/index/voyager' target='_blank' rel='noopener noreferrer'>OpenAI Voyager</a> / <a href='https://arxiv.org/abs/2612.37731v1' target='_blank' rel='noopener noreferrer'>arXiv cs.AI</a> / <a href='https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/' target='_blank' rel='noopener noreferrer'>MIT Tech Review</a></li>
+</ul>
+<h2>7. 【政策・法規制・社会】ディープフェイク表示法と半導体輸出規制</h2>
+<p>IEEE Spectrumではカリフォルニア州のディープフェイク識別ラベル法や2026年の政策6大ニュースが整理され、The Vergeでもチップ輸出規制の動きが報じられています。技術だけでなく<strong>ルールの変化</strong>を知っておくことが発信者・利用者の自己防衛になります。</p>
+<ul>
+<li>出典: <a href='https://spectrum.ieee.org/california-deepfake-law' target='_blank' rel='noopener noreferrer'>IEEE Spectrum（CA州法）</a> / <a href='https://spectrum.ieee.org/top-tech-policy-news-2026' target='_blank' rel='noopener noreferrer'>IEEE Spectrum（2026政策）</a> / <a href='https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia' target='_blank' rel='noopener noreferrer'>The Verge</a></li>
+</ul>
+<h2>8. 【セキュリティ・安全・ガバナンス】社内審査義務化と第三者評価</h2>
+<p>ITmedia AI+では、OpenAIの推論研究に対する安全性審査義務化や、独立評価機関METRによるAnthropic監視体制の評価が報じられました。Anthropic自身も埋め込み評価者の政策原則を公開しています。</p>
+<ul>
+<li>出典: <a href='https://www.itmedia.co.jp/news/article/2612/23/2000004319/' target='_blank' rel='noopener noreferrer'>ITmedia AI+（OpenAI安全審査）</a> / <a href='https://www.itmedia.co.jp/news/article/2612/23/2000004323/' target='_blank' rel='noopener noreferrer'>ITmedia AI+（METR評価）</a> / <a href='https://www.anthropic.com/news/policy-principles-embedded-evaluators' target='_blank' rel='noopener noreferrer'>Anthropic News</a></li>
+</ul>
+<hr>
+<h2>「知った」を「仕事・副業で使える」に変えるなら</h2>
+<p>今回の8領域まとめを読んで「全体像は見えたけど、結局どのAIをどう使い分け、どんな指示を出せばいいか迷う」と感じた方向けに、実践ツール集をまとめました。</p>
+<blockquote><strong>【有料ガイドのご案内（自ラボ制作）】</strong></blockquote>
+<blockquote><strong><a href='https://note.com/（公開後に第1弾有料noteURLへ差し替え）' target='_blank' rel='noopener noreferrer'>【2027年実務版】3大AI使い分け＆1社に偏らない「8領域AIリサーチ」実践ガイド</a></strong></blockquote>
+<blockquote>- 図解3枚（8領域マップ・30秒判断チャート・2段運用コスト設計）</blockquote>
+<blockquote>- コピペOK実務プロンプト20選＆失敗例Before/After 5実例</blockquote>
+<blockquote>- 週30分の8領域リサーチ実践シート＆安全チェック10項目</blockquote>
+<blockquote>- 定価980円（発売初週のみタイムセール500円予定）</blockquote>
+<p>※最新AIの動向はこれからも週次で無料総覧としてお届けします。スキ・フォローで受け取っていただけると励みになります！</p>
+    <h2>あわせて読みたい記事</h2>
+    <ul><li><a href='01-3dai-ai-hikaku.html'>2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）</a></li><li><a href='03-year-end-2026.html'>2026年末AI総まとめ＆2027年に押さえるべき8領域の注目点</a></li><li><a href='04-ai-books-guide.html'>AI初心者におすすめの学習ジャンル＆書籍の選び方</a></li><li><a href='05-ai-tools-guide.html'>AI業務効率化・発信ツールの比較と選び方ガイド</a></li></ul>
+  </article>
+</main>
+<footer class="site-ft"><div class="wrap ft-row">
+  <div><strong>AIしくみラボ</strong> ／ 一次情報ベース・8領域バランスAIリサーチ（更新: 2026-12-26 22:20 JST）</div>
+  <div><a href="../policy.html">運営方針・プライバシー・#PR表記</a> ／ 価格・仕様は各社公式をご確認ください</div>
+</div></footer>
+</body>
+</html>

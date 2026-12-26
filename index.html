@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIしくみラボ｜一次情報と8領域バランスで読むAI実務ガイド</title>
+<meta name="description" content="最新AIを一次情報×図解でわかりやすく。調べて試して、実務と副業に活かす記録" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "AIしくみラボ", "description": "最新AIを一次情報×図解でわかりやすく。調べて試して、実務と副業に活かす記録", "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AIしくみラボは他のAI情報サイトと何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "特定の1〜2社に偏らないよう、国内外32フィードを8領域に自動配分し、一次情報URL・確認日・注意点（限界）をセットで記録している点です。"}}, {"@type": "Question", "name": "有料noteにはどんな実用品が入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料パートで全体マップと目次を確認でき、有料パートにはコピペ用プロンプト20選、判断チャート、安全隔離ルール、Before/After実例を収録しています。"}}, {"@type": "Question", "name": "広告・PR表記はどのように管理していますか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介リンクを載せる場合は景品表示法（ステマ規制）に従い、記事冒頭に #PR とプロモーション表記を明記します。"}}]}]}</script>
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #0c1524;
+    --slate: #4b5565;
+    --signal: #1e40af;
+    --verify: #047857;
+    --ochre: #b45309;
+    --rule: #d8dee9;
+    --rule-strong: #0c1524;
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", Georgia, serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--signal); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Masthead */
+  .masthead {
+    background: var(--surface);
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .mast-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .mast-brand:hover { text-decoration: none; }
+  .mast-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule); }
+  .mast-brand span { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .mast-edition { font-size: 12px; color: var(--slate); }
+  .mast-nav {
+    display: flex;
+    gap: 24px;
+    padding: 11px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mast-nav a { color: var(--ink); white-space: nowrap; }
+  .mast-nav a[aria-current="page"] { color: var(--signal); border-bottom: 2px solid var(--signal); padding-bottom: 3px; }
+
+  /* Asymmetric Editorial Lead */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 40px;
+    padding: 40px 0 36px;
+    border-bottom: 2px solid var(--ink);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; } }
+  .lead-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.28;
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .lead-copy {
+    color: var(--slate);
+    margin: 0 0 24px;
+    max-width: 58ch;
+    font-size: 15px;
+  }
+
+  /* Interactive 30s AI Selector (signature moment) */
+  .diag-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--signal);
+    padding: 20px 22px;
+  }
+  .diag-head { font-weight: 700; font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+  .diag-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .diag-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .diag-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .diag-result {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .diag-result { grid-template-columns: 1fr; } }
+  .diag-pick { font-family: var(--serif); font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--signal); margin: 0 0 6px; }
+  .diag-meta { font-size: 13px; color: var(--slate); margin: 0; }
+  .diag-prompt {
+    background: var(--paper);
+    border-left: 3px solid var(--verify);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  /* Audit Ledger */
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+  }
+  .ledger-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .ledger-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .stat-lbl { font-size: 11px; color: var(--slate); }
+  .bar-row { margin-bottom: 9px; font-size: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--ink); }
+  .bar-track { height: 6px; background: #e8ecf2; }
+  .bar-fill { height: 100%; background: var(--verify); }
+
+  /* Sections */
+  section.block { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sec-sub { font-size: 13px; color: var(--slate); margin: 0; }
+
+  /* Stream filter & rows */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .f-btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--slate);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .f-btn.active { background: var(--signal); color: #fff; border-color: var(--signal); }
+  .stream-list { background: var(--surface); border: 1px solid var(--rule); }
+  .stream-row {
+    display: grid;
+    grid-template-columns: 224px 1fr 140px;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .stream-row:last-child { border-bottom: none; }
+  @media (max-width: 720px) { .stream-row { grid-template-columns: 1fr; gap: 4px; } }
+  .dom-label { font-size: 12px; font-weight: 700; color: var(--verify); }
+  .src-meta { font-size: 12px; color: var(--slate); text-align: right; }
+  @media (max-width: 720px) { .src-meta { text-align: left; } }
+
+  /* Editorial Article List */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 760px) { .art-grid { grid-template-columns: 1fr; } }
+  .art-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .art-item img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .art-item h3 { font-family: var(--serif); font-size: 19px; line-height: 1.4; margin: 0; }
+  .art-item p { margin: 0; font-size: 13.5px; color: var(--slate); }
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border: 1px solid var(--verify);
+    color: var(--verify);
+    background: #ecfdf5;
+  }
+  .badge.paid { border-color: var(--ochre); color: var(--ochre); background: #fffbeb; }
+  .badge.pr { border-color: #9f1239; color: #9f1239; background: #fff1f2; }
+
+  /* Tables & prose */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--paper); color: var(--ink); font-weight: 700; }
+
+  .prose-wrap { max-width: 760px; margin: 30px auto; background: var(--surface); border: 1px solid var(--rule); padding: 34px 36px; }
+  @media (max-width: 640px) { .prose-wrap { padding: 22px 18px; } }
+  .prose-wrap h1 { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 32px); line-height: 1.35; margin: 10px 0 18px; }
+  .prose-wrap h2 { font-family: var(--serif); font-size: 21px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .prose-wrap h3 { font-size: 16px; margin: 20px 0 8px; }
+  .prose-wrap blockquote { margin: 16px 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--ochre); font-size: 13.5px; color: var(--slate); }
+  .prose-wrap pre { background: var(--ink); color: #e2e8f0; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .prose-wrap code { background: var(--paper); padding: 1px 5px; font-size: 0.92em; }
+  .prose-wrap pre code { background: transparent; padding: 0; }
+  .prose-wrap img { max-width: 100%; height: auto; border: 1px solid var(--rule); }
+  .bread { font-size: 12px; color: var(--slate); margin-top: 20px; }
+
+  details { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+
+  footer.site-ft {
+    margin-top: 32px;
+    padding: 28px 0 36px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--slate);
+  }
+  .ft-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <div class="mast-top">
+    <a class="mast-brand" href="index.html"><img src="assets/icon.png" alt="AIしくみラボ"><span>AIしくみラボ</span></a>
+    <div class="mast-edition">調査更新: 2026-12-26 / 32フィード・8領域バランス監査</div>
+  </div>
+  <nav class="mast-nav" aria-label="主要ナビゲーション"><a href="index.html" aria-current="page">トップ</a><a href="articles.html">記事一覧</a><a href="glossary.html">AI用語辞典</a><a href="links.html">リンク集</a><a href="policy.html">運営方針・PR表記</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="lead-grid">
+    <div>
+      <h1 class="lead-title">特定1社に偏らず、<br>AIの全体像を実務へ翻訳する。</h1>
+      <p class="lead-copy">英語や専門用語の多い公式発表・論文・国内報道を、8つの固定領域で毎週監査しながら整理しています。煽らず、確認日と限界まで含めて残す調査ノートです。</p>
+      <div class="diag-box" aria-label="30秒AI選び診断">
+        <p class="diag-head">30秒AI選び診断：いまやりたい作業を選択</p>
+        <div class="diag-tabs">
+          <button class="diag-btn" type="button" data-pick="voice" aria-pressed="true">画面を見せながら相談</button>
+          <button class="diag-btn" type="button" data-pick="deep" aria-pressed="false">長文構成・コード改修</button>
+          <button class="diag-btn" type="button" data-pick="fast" aria-pressed="false">要約・分類の大量処理</button>
+        </div>
+        <div class="diag-result" id="diag-result">
+          <div>
+            <p class="diag-pick" id="diag-pick">ChatGPT系（音声＋画面共有）</p>
+            <p class="diag-meta" id="diag-note">注意点：共有前に氏名・顧客情報・認証画面を必ず非表示にする。</p>
+          </div>
+          <div class="diag-prompt" id="diag-prompt">最初の一言：「個人情報は隠しました。次に押す1クリックだけ教えてください。」</div>
+        </div>
+      </div>
+    </div>
+    <aside class="ledger" aria-label="8領域バランス監査レポート">
+      <h2 class="ledger-title">最新号 偏り監査台帳</h2>
+      <div class="ledger-stats">
+        <div><div class="stat-val">32/32</div><div class="stat-lbl">取得成功フィード</div></div>
+        <div><div class="stat-val">100.0点</div><div class="stat-lbl">バランス総合</div></div>
+        <div><div class="stat-val">15.0%</div><div class="stat-lbl">最大単一企業</div></div>
+      </div>
+      <div class='bar-row'><div class='bar-meta'><span>基盤モデル・主要ラボ</span><span>7件</span></div><div class='bar-track'><div class='bar-fill' style='width:64%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>AIエージェント・開発・OSS</span><span>11件</span></div><div class='bar-track'><div class='bar-fill' style='width:100%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>画像・動画・音声・クリエイティブ</span><span>3件</span></div><div class='bar-track'><div class='bar-fill' style='width:27%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>ビジネス導入・産業・副業</span><span>4件</span></div><div class='bar-track'><div class='bar-fill' style='width:36%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>ハードウェア・半導体・ロボティクス</span><span>5件</span></div><div class='bar-track'><div class='bar-fill' style='width:45%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>研究・科学・論文</span><span>4件</span></div><div class='bar-track'><div class='bar-fill' style='width:36%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>政策・法規制・社会・倫理</span><span>3件</span></div><div class='bar-track'><div class='bar-fill' style='width:27%'></div></div></div><div class='bar-row'><div class='bar-meta'><span>セキュリティ・安全・ガバナンス</span><span>3件</span></div><div class='bar-track'><div class='bar-fill' style='width:27%'></div></div></div>
+      <p style="font-size:11.5px;color:#4b5565;margin:10px 0 0;">日本語比率 30.0% ／ 一次情報・論文比率 45.0% ／ 全25語の<a href="glossary.html">用語辞典</a>と連動</p>
+    </aside>
+  </div>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>最新8領域AI一次情報ストリーム</h2>
+      <p class="sec-sub">全40件を領域ボタンで絞り込み（リンクは各公式・報道元へ直結）</p>
+    </div>
+    <div class="filter-bar" id="dom-filters"><button class="f-btn active" type="button" data-dom="ALL">すべて（40件）</button><button class="f-btn" type="button" data-dom="基盤モデル・主要ラボ">基盤モデル・主要ラボ</button><button class="f-btn" type="button" data-dom="AIエージェント・開発・OSS">AIエージェント・開発・OSS</button><button class="f-btn" type="button" data-dom="画像・動画・音声・クリエイティブ">画像・動画・音声・クリエイティブ</button><button class="f-btn" type="button" data-dom="ビジネス導入・産業・副業">ビジネス導入・産業・副業</button><button class="f-btn" type="button" data-dom="ハードウェア・半導体・ロボティクス">ハードウェア・半導体・ロボティクス</button><button class="f-btn" type="button" data-dom="研究・科学・論文">研究・科学・論文</button><button class="f-btn" type="button" data-dom="政策・法規制・社会・倫理">政策・法規制・社会・倫理</button><button class="f-btn" type="button" data-dom="セキュリティ・安全・ガバナンス">セキュリティ・安全・ガバナンス</button></div>
+    <div class="stream-list" id="stream-list"><div class='stream-row' data-dom='セキュリティ・安全・ガバナンス'><span class='dom-label'>セキュリティ・安全・ガバナンス</span><a href='https://openai.com/index/introducing-gpt-6-2-cyber' target='_blank' rel='noopener noreferrer'>Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak</a><span class='src-meta'>OpenAI News<br>2026-12-21</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://zenn.dev/jackiejlzw/articles/057d653e726e89' target='_blank' rel='noopener noreferrer'>MCP不要でWeb版AIからObsidian LLM Wikiを更新する：Myers Diff・CAS衝突検知・分割ZIP解析の実装</a><span class='src-meta'>Zenn AI Topics<br>2026-12-26</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://openai.com/index/next-generation-game-development' target='_blank' rel='noopener noreferrer'>The next generation of game development</a><span class='src-meta'>OpenAI News<br>2026-12-21</span></div><div class='stream-row' data-dom='セキュリティ・安全・ガバナンス'><span class='dom-label'>セキュリティ・安全・ガバナンス</span><a href='https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/' target='_blank' rel='noopener noreferrer'>Bringing real-time security oversight to AI agents</a><span class='src-meta'>Google DeepMind Blog<br>2026-12-22</span></div><div class='stream-row' data-dom='ハードウェア・半導体・ロボティクス'><span class='dom-label'>ハードウェア・半導体・ロボティクス</span><a href='https://arxiv.org/abs/2612.41331v1' target='_blank' rel='noopener noreferrer'>GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents</a><span class='src-meta'>arXiv cs.RO<br>2026-12-25</span></div><div class='stream-row' data-dom='ハードウェア・半導体・ロボティクス'><span class='dom-label'>ハードウェア・半導体・ロボティクス</span><a href='https://arxiv.org/abs/2612.41434v1' target='_blank' rel='noopener noreferrer'>ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies</a><span class='src-meta'>arXiv cs.RO<br>2026-12-25</span></div><div class='stream-row' data-dom='ハードウェア・半導体・ロボティクス'><span class='dom-label'>ハードウェア・半導体・ロボティクス</span><a href='https://arxiv.org/abs/2612.41448v1' target='_blank' rel='noopener noreferrer'>Motion World Models for Robot Control</a><span class='src-meta'>arXiv cs.RO<br>2026-12-25</span></div><div class='stream-row' data-dom='ビジネス導入・産業・副業'><span class='dom-label'>ビジネス導入・産業・副業</span><a href='https://ainow.ai/2026/12/25/278739/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=ai%25e3%2582%25a8%25e3%2583%25bc%25e3%2582%25b8%25e3%2582%25a7%25e3%2583%25b3%25e3%2583%2588%25e3%2581%25a7%25e6%2596%2587%25e6%259b%25b8%25e7%25ae%25a1%25e7%2590%2586%25e3%2581%25af%25e3%2581%25a9%25e3%2581%2586%25e5%25a4%2589%25e3%2582%258f%25e3%2582%258b%25ef%25bc%259f%25e3%2581%25a7%25e3%2581%258d%25e3%2582%258b%25e3%2581%2593' target='_blank' rel='noopener noreferrer'>AIエージェントで文書管理はどう変わる？できることや事例、導入手順を解説</a><span class='src-meta'>AINOW<br>2026-12-25</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://simonwillison.net/2026/Dec/25/building-datasette-plugins/' target='_blank' rel='noopener noreferrer'>How I build and release Datasette plugins (Datasette Advent Day 25)</a><span class='src-meta'>Simon Willison&#x27;s Weblog<br>2026-12-25</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/' target='_blank' rel='noopener noreferrer'>Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI</a><span class='src-meta'>AWS Machine Learning Blog<br>2026-12-23</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/' target='_blank' rel='noopener noreferrer'>Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore</a><span class='src-meta'>AWS Machine Learning Blog<br>2026-12-24</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://zenn.dev/kazuya_ito_noi/articles/ad24bed9a6f055' target='_blank' rel='noopener noreferrer'>2026年、AIを使ってどんなバリューを出せたのか。自分の頼み方も振り返ってみた</a><span class='src-meta'>Zenn AI Topics<br>2026-12-26</span></div><div class='stream-row' data-dom='研究・科学・論文'><span class='dom-label'>研究・科学・論文</span><a href='https://arxiv.org/abs/2612.41437v1' target='_blank' rel='noopener noreferrer'>RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</a><span class='src-meta'>arXiv cs.AI<br>2026-12-25</span></div><div class='stream-row' data-dom='ハードウェア・半導体・ロボティクス'><span class='dom-label'>ハードウェア・半導体・ロボティクス</span><a href='https://spectrum.ieee.org/video-friday-christmas-robot-2026' target='_blank' rel='noopener noreferrer'>Video Friday: Happy Robot Holidays 2026!</a><span class='src-meta'>IEEE Spectrum Robotics<br>2026-12-26</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://kn.itmedia.co.jp/kn/article/2612/25/2000004372/' target='_blank' rel='noopener noreferrer'>Claude APIの「課金トリック」 同じ単価なのに“請求4倍”のカラクリ：911th Lap</a><span class='src-meta'>ITmedia AI+<br>2026-12-25</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/' target='_blank' rel='noopener noreferrer'>In defense of OpenAI’s anti-capitalist poet AI agents</a><span class='src-meta'>TechCrunch AI<br>2026-12-25</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/' target='_blank' rel='noopener noreferrer'>Google’s 2026 year in review: Research breakthroughs for the agentic era</a><span class='src-meta'>Google AI Blog<br>2026-12-19</span></div><div class='stream-row' data-dom='画像・動画・音声・クリエイティブ'><span class='dom-label'>画像・動画・音声・クリエイティブ</span><a href='https://gigazine.net/news/20261225-disc-image-studio/' target='_blank' rel='noopener noreferrer'>一般的な光学ドライブでCDや片面一層のDVD・Blu-rayの記録面に目に見える画像を焼き付けられる「Disc Image Studio」</a><span class='src-meta'>GIGAZINE<br>2026-12-25</span></div><div class='stream-row' data-dom='研究・科学・論文'><span class='dom-label'>研究・科学・論文</span><a href='https://arxiv.org/abs/2612.41397v1' target='_blank' rel='noopener noreferrer'>Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</a><span class='src-meta'>arXiv cs.CL<br>2026-12-25</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://ainow.ai/2026/12/25/278731/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=chatgpt%25e3%2581%25aeai%25e3%2582%25a8%25e3%2583%25bc%25e3%2582%25b8%25e3%2582%25a7%25e3%2583%25b3%25e3%2583%2588%25e3%2581%25a8%25e3%2581%25af%25ef%25bc%259f%25e4%25bd%25bf%25e3%2581%2584%25e6%2596%25b9%25e3%2582%2584dots%25e3%2580%2581%25e6%2596%2599%25e9%2587%2591%25e3%2582%2592%25e8%25a7%25a3%25e8%25aa%25ac' target='_blank' rel='noopener noreferrer'>ChatGPTのAIエージェントとは？使い方やdots、料金を解説</a><span class='src-meta'>AINOW<br>2026-12-25</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://simonwillison.net/2026/Dec/25/pelican-brass-band/' target='_blank' rel='noopener noreferrer'>Pelican brass band Christmas carols</a><span class='src-meta'>Simon Willison&#x27;s Weblog<br>2026-12-26</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/' target='_blank' rel='noopener noreferrer'>Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore</a><span class='src-meta'>AWS Machine Learning Blog<br>2026-12-23</span></div><div class='stream-row' data-dom='ビジネス導入・産業・副業'><span class='dom-label'>ビジネス導入・産業・副業</span><a href='https://zenn.dev/gnfunding/articles/79b4b4867017e3' target='_blank' rel='noopener noreferrer'>Enterprise AI Agent Adoption in 2026: Funding, Architecture &amp; ROI</a><span class='src-meta'>Zenn AI Topics<br>2026-12-26</span></div><div class='stream-row' data-dom='セキュリティ・安全・ガバナンス'><span class='dom-label'>セキュリティ・安全・ガバナンス</span><a href='https://spectrum.ieee.org/california-deepfake-law' target='_blank' rel='noopener noreferrer'>California Compels Big Tech to Label Media to Reveal Deepfakes</a><span class='src-meta'>IEEE Spectrum AI<br>2026-12-19</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/' target='_blank' rel='noopener noreferrer'>Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.</a><span class='src-meta'>MIT Technology Review AI<br>2026-12-24</span></div><div class='stream-row' data-dom='ハードウェア・半導体・ロボティクス'><span class='dom-label'>ハードウェア・半導体・ロボティクス</span><a href='https://spectrum.ieee.org/wheeled-humanoid-robot' target='_blank' rel='noopener noreferrer'>Humanoid Robots Take a Step Back From Legs</a><span class='src-meta'>IEEE Spectrum Robotics<br>2026-12-24</span></div><div class='stream-row' data-dom='研究・科学・論文'><span class='dom-label'>研究・科学・論文</span><a href='https://arxiv.org/abs/2612.41406v1' target='_blank' rel='noopener noreferrer'>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</a><span class='src-meta'>arXiv cs.AI<br>2026-12-25</span></div><div class='stream-row' data-dom='研究・科学・論文'><span class='dom-label'>研究・科学・論文</span><a href='https://arxiv.org/abs/2612.41435v1' target='_blank' rel='noopener noreferrer'>Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</a><span class='src-meta'>arXiv cs.AI<br>2026-12-25</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://www.anthropic.com/news/updating-claudes-constitution' target='_blank' rel='noopener noreferrer'>Updating Claude’s constitution</a><span class='src-meta'>Anthropic News (RSS Mirror)<br>2026-12-21</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' target='_blank' rel='noopener noreferrer'>Introducing Claude Opus 5.6 and Claude Sonnet 5.6</a><span class='src-meta'>Anthropic News (RSS Mirror)<br>2026-12-21</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://forbesjapan.com/articles/detail/109990' target='_blank' rel='noopener noreferrer'>ビル・ゲイツが警鐘「AIで仕事は永久に失われる」 リスキリングが無意味になる時代の生存戦略 | Forbes JAPAN 公式サイト（フォーブス ジャパン）</a><span class='src-meta'>はてなブックマーク IT<br>2026-12-26</span></div><div class='stream-row' data-dom='基盤モデル・主要ラボ'><span class='dom-label'>基盤モデル・主要ラボ</span><a href='https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/' target='_blank' rel='noopener noreferrer'>Popular to-do app Things now works with ChatGPT and Claude</a><span class='src-meta'>TechCrunch AI<br>2026-12-25</span></div><div class='stream-row' data-dom='ビジネス導入・産業・副業'><span class='dom-label'>ビジネス導入・産業・副業</span><a href='https://www.itmedia.co.jp/enterprise/articles/2612/25/news018.html' target='_blank' rel='noopener noreferrer'>DeNAでさえ苦戦した 「AIで生まれた余力」、どう再配分するか問題を考える</a><span class='src-meta'>ITmedia AI+<br>2026-12-25</span></div><div class='stream-row' data-dom='政策・法規制・社会・倫理'><span class='dom-label'>政策・法規制・社会・倫理</span><a href='https://www.itmedia.co.jp/business/articles/2612/26/news007.html' target='_blank' rel='noopener noreferrer'>NEC社長に聞く「フィジカルAI」の勝算 「AI・DX事業で1兆円」への手応えと課題は？</a><span class='src-meta'>ITmedia AI+<br>2026-12-26</span></div><div class='stream-row' data-dom='AIエージェント・開発・OSS'><span class='dom-label'>AIエージェント・開発・OSS</span><a href='https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/' target='_blank' rel='noopener noreferrer'>A more helpful creative agent in Google Flow</a><span class='src-meta'>Google AI Blog<br>2026-12-16</span></div><div class='stream-row' data-dom='画像・動画・音声・クリエイティブ'><span class='dom-label'>画像・動画・音声・クリエイティブ</span><a href='https://openai.com/index/animating-worlds' target='_blank' rel='noopener noreferrer'>Animating worlds</a><span class='src-meta'>OpenAI News<br>2026-12-23</span></div><div class='stream-row' data-dom='ビジネス導入・産業・副業'><span class='dom-label'>ビジネス導入・産業・副業</span><a href='https://ainow.ai/2026/12/21/278714/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=%25e9%259b%25a2%25e8%2581%25b7%25e9%2598%25b2%25e6%25ad%25a2ai%25e3%2581%25ae%25e6%25b4%25bb%25e7%2594%25a8%25e6%25b3%2595%25e3%2582%2592%25e8%25a7%25a3%25e8%25aa%25ac%25ef%25bc%2581%25e4%25ba%2588%25e5%2585%2586%25e6%25a4%259c%25e7%259f%25a5%25e3%2581%25ae%25e4%25bb%2595%25e7%25b5%2584%25e3%2581%25bf%25e3%2583%25bb%25e3%2583%2584' target='_blank' rel='noopener noreferrer'>離職防止AIの活用法を解説！予兆検知の仕組み・ツール比較と導入の注意点</a><span class='src-meta'>AINOW<br>2026-12-21</span></div><div class='stream-row' data-dom='画像・動画・音声・クリエイティブ'><span class='dom-label'>画像・動画・音声・クリエイティブ</span><a href='https://qiita.com/StevenW/items/7f87a8d17aa28fb4b22f' target='_blank' rel='noopener noreferrer'>AI画像高画質化を試してみた：低解像度の写真をきれいにする方法</a><span class='src-meta'>Qiita AI Tag<br>2026-12-26</span></div><div class='stream-row' data-dom='政策・法規制・社会・倫理'><span class='dom-label'>政策・法規制・社会・倫理</span><a href='https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes' target='_blank' rel='noopener noreferrer'>Meta employees knew AI answers might ‘drive traffic away from publishers’</a><span class='src-meta'>The Verge AI<br>2026-12-24</span></div><div class='stream-row' data-dom='政策・法規制・社会・倫理'><span class='dom-label'>政策・法規制・社会・倫理</span><a href='https://spectrum.ieee.org/top-tech-policy-news-2026' target='_blank' rel='noopener noreferrer'>The Top 6 Tech Policy Stories of 2026</a><span class='src-meta'>IEEE Spectrum AI<br>2026-12-22</span></div></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>公開中の解説記事</h2>
+      <p class="sec-sub"><a href="articles.html">全5本の一覧を見る</a></p>
+    </div>
+    <div class="art-grid"><article class='art-item'><img src='assets/vol1.png' alt='2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）'><span class='badge '>無料解説</span><h3><a href='articles/01-3dai-ai-hikaku.html'>2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）</a></h3><p>一次情報をもとに主要3モデルの得意分野・注意点・偽スキル対策を整理。</p></article><article class='art-item'><img src='assets/map8.png' alt='1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）'><span class='badge '>無料総覧</span><h3><a href='articles/02-8domains-summary.html'>1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）</a></h3><p>32フィードのバランス監査を通したモデル・OSS・制作・ロボ・法規制・安全の総覧。</p></article><article class='art-item'><img src='assets/map8.png' alt='2026年末AI総まとめ＆2027年に押さえるべき8領域の注目点'><span class='badge '>年末特集</span><h3><a href='articles/03-year-end-2026.html'>2026年末AI総まとめ＆2027年に押さえるべき8領域の注目点</a></h3><p>API課金の罠・車輪型ヒューマノイド・複合プラグイン攻撃・リアルタイム監視まで。</p></article><article class='art-item'><img src='assets/vol1.png' alt='AI初心者におすすめの学習ジャンル＆書籍の選び方'><span class='badge pr'>#PR</span><h3><a href='articles/04-ai-books-guide.html'>AI初心者におすすめの学習ジャンル＆書籍の選び方</a></h3><p>流行の操作本ではなく寿命の長い基礎・図解・安全から選ぶ5ジャンル基準。</p></article></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <h2>3大AI 役割分担とnote実践ガイド</h2>
+      <p class="sec-sub">2026年12月確認（最新料金・利用枠は各社公式ページ参照）</p>
+    </div>
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>区分</th><th>第一候補</th><th>得意な作業</th><th>導入時の注意点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ChatGPT系</strong></td><td>OpenAI</td><td>画面共有・音声相談、壁打ち、汎用調査</td><td>画面共有時の個人情報映り込みを事前に遮断</td></tr>
+          <tr><td><strong>Claude系</strong></td><td>Anthropic</td><td>長文構成、論理整理、長時間実装、3D設計</td><td>API従量課金は上限アラート・キャンペーン期限確認</td></tr>
+          <tr><td><strong>Gemini系</strong></td><td>Google</td><td>軽量高速モデルとの2段分業、音声対話</td><td>公式主張と自分の実測体感を分けて判断</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="art-grid">
+      <div class="art-item">
+        <span class="badge paid">有料note 第1弾 / 定価980円</span>
+        <h3><a href="links.html">3大AI使い分け＆8領域AIリサーチ実践ガイド</a></h3>
+        <p>図解3枚・プロンプト20選・Before/After5例・安全チェック10項目（初週500円セール予定）。</p>
+      </div>
+      <div class="art-item">
+        <span class="badge paid">有料マガジン / 買い切り1,980円</span>
+        <h3><a href="links.html">AI実務使い分け＆リサーチ完全パック全3巻</a></h3>
+        <p>単発合計2,940円から960円お得。エージェント導入・運用設計書まで一括収録。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="border-bottom:none;">
+    <div class="sec-head"><h2>よくある質問</h2></div>
+    <details><summary>AIしくみラボは他のAI情報サイトと何が違いますか？</summary><p>特定の1〜2社に偏らないよう、国内外32フィードを8領域に自動配分し、一次情報URL・確認日・注意点（限界）をセットで記録している点です。</p></details><details><summary>有料noteにはどんな実用品が入っていますか？</summary><p>無料パートで全体マップと目次を確認でき、有料パートにはコピペ用プロンプト20選、判断チャート、安全隔離ルール、Before/After実例を収録しています。</p></details><details><summary>広告・PR表記はどのように管理していますか？</summary><p>紹介リンクを載せる場合は景品表示法（ステマ規制）に従い、記事冒頭に #PR とプロモーション表記を明記します。</p></details>
+  </section>
+</main>
+<footer class="site-ft"><div class="wrap ft-row">
+  <div><strong>AIしくみラボ</strong> ／ 一次情報ベース・8領域バランスAIリサーチ（更新: 2026-12-26 22:20 JST）</div>
+  <div><a href="policy.html">運営方針・プライバシー・#PR表記</a> ／ 価格・仕様は各社公式をご確認ください</div>
+</div></footer>
+<script>
+const DIAG = {
+  voice: { pick: 'ChatGPT系（音声＋画面共有）', note: '注意点：共有前に氏名・顧客情報・認証画面を必ず非表示にする。', prompt: '最初の一言：「個人情報は隠しました。次に押す1クリックだけ教えてください。」' },
+  deep: { pick: 'Claude系（上位推論モデル）', note: '注意点：API利用時は請求上限アラートと利用条件を公式で確認する。', prompt: '最初の一言：「先に目次構成と、見落としやすい反論ポイントを3つ出してください。」' },
+  fast: { pick: 'Gemini系 / 軽量・小型OSS', note: '注意点：80%の下ごしらえを軽量側へ分け、重要20%だけ上位モデルで確認する。', prompt: '最初の一言：「以下の本文だけを使い、事実・主張・未記載の3列で表にしてください。」' }
+};
+document.querySelectorAll('.diag-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.diag-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const item = DIAG[btn.dataset.pick];
+    document.getElementById('diag-pick').textContent = item.pick;
+    document.getElementById('diag-note').textContent = item.note;
+    document.getElementById('diag-prompt').textContent = item.prompt;
+  });
+});
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const dom = btn.dataset.dom;
+    document.querySelectorAll('.stream-row').forEach(row => {
+      row.style.display = (dom === 'ALL' || row.dataset.dom === dom) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

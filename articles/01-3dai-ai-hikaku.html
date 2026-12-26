@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）｜AIしくみラボ</title>
+<meta name="description" content="一次情報をもとに主要3モデルの得意分野・注意点・偽スキル対策を整理。" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）", "description": "一次情報をもとに主要3モデルの得意分野・注意点・偽スキル対策を整理。", "datePublished": "2026-12-22", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "AIしくみラボ"}}</script>
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #0c1524;
+    --slate: #4b5565;
+    --signal: #1e40af;
+    --verify: #047857;
+    --ochre: #b45309;
+    --rule: #d8dee9;
+    --rule-strong: #0c1524;
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", Georgia, serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--signal); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Masthead */
+  .masthead {
+    background: var(--surface);
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .mast-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .mast-brand:hover { text-decoration: none; }
+  .mast-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule); }
+  .mast-brand span { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .mast-edition { font-size: 12px; color: var(--slate); }
+  .mast-nav {
+    display: flex;
+    gap: 24px;
+    padding: 11px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mast-nav a { color: var(--ink); white-space: nowrap; }
+  .mast-nav a[aria-current="page"] { color: var(--signal); border-bottom: 2px solid var(--signal); padding-bottom: 3px; }
+
+  /* Asymmetric Editorial Lead */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 40px;
+    padding: 40px 0 36px;
+    border-bottom: 2px solid var(--ink);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; } }
+  .lead-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.28;
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .lead-copy {
+    color: var(--slate);
+    margin: 0 0 24px;
+    max-width: 58ch;
+    font-size: 15px;
+  }
+
+  /* Interactive 30s AI Selector (signature moment) */
+  .diag-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--signal);
+    padding: 20px 22px;
+  }
+  .diag-head { font-weight: 700; font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+  .diag-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .diag-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .diag-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .diag-result {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .diag-result { grid-template-columns: 1fr; } }
+  .diag-pick { font-family: var(--serif); font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--signal); margin: 0 0 6px; }
+  .diag-meta { font-size: 13px; color: var(--slate); margin: 0; }
+  .diag-prompt {
+    background: var(--paper);
+    border-left: 3px solid var(--verify);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  /* Audit Ledger */
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+  }
+  .ledger-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .ledger-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .stat-lbl { font-size: 11px; color: var(--slate); }
+  .bar-row { margin-bottom: 9px; font-size: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--ink); }
+  .bar-track { height: 6px; background: #e8ecf2; }
+  .bar-fill { height: 100%; background: var(--verify); }
+
+  /* Sections */
+  section.block { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sec-sub { font-size: 13px; color: var(--slate); margin: 0; }
+
+  /* Stream filter & rows */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .f-btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--slate);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .f-btn.active { background: var(--signal); color: #fff; border-color: var(--signal); }
+  .stream-list { background: var(--surface); border: 1px solid var(--rule); }
+  .stream-row {
+    display: grid;
+    grid-template-columns: 224px 1fr 140px;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .stream-row:last-child { border-bottom: none; }
+  @media (max-width: 720px) { .stream-row { grid-template-columns: 1fr; gap: 4px; } }
+  .dom-label { font-size: 12px; font-weight: 700; color: var(--verify); }
+  .src-meta { font-size: 12px; color: var(--slate); text-align: right; }
+  @media (max-width: 720px) { .src-meta { text-align: left; } }
+
+  /* Editorial Article List */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 760px) { .art-grid { grid-template-columns: 1fr; } }
+  .art-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .art-item img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .art-item h3 { font-family: var(--serif); font-size: 19px; line-height: 1.4; margin: 0; }
+  .art-item p { margin: 0; font-size: 13.5px; color: var(--slate); }
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border: 1px solid var(--verify);
+    color: var(--verify);
+    background: #ecfdf5;
+  }
+  .badge.paid { border-color: var(--ochre); color: var(--ochre); background: #fffbeb; }
+  .badge.pr { border-color: #9f1239; color: #9f1239; background: #fff1f2; }
+
+  /* Tables & prose */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--paper); color: var(--ink); font-weight: 700; }
+
+  .prose-wrap { max-width: 760px; margin: 30px auto; background: var(--surface); border: 1px solid var(--rule); padding: 34px 36px; }
+  @media (max-width: 640px) { .prose-wrap { padding: 22px 18px; } }
+  .prose-wrap h1 { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 32px); line-height: 1.35; margin: 10px 0 18px; }
+  .prose-wrap h2 { font-family: var(--serif); font-size: 21px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .prose-wrap h3 { font-size: 16px; margin: 20px 0 8px; }
+  .prose-wrap blockquote { margin: 16px 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--ochre); font-size: 13.5px; color: var(--slate); }
+  .prose-wrap pre { background: var(--ink); color: #e2e8f0; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .prose-wrap code { background: var(--paper); padding: 1px 5px; font-size: 0.92em; }
+  .prose-wrap pre code { background: transparent; padding: 0; }
+  .prose-wrap img { max-width: 100%; height: auto; border: 1px solid var(--rule); }
+  .bread { font-size: 12px; color: var(--slate); margin-top: 20px; }
+
+  details { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+
+  footer.site-ft {
+    margin-top: 32px;
+    padding: 28px 0 36px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--slate);
+  }
+  .ft-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <div class="mast-top">
+    <a class="mast-brand" href="../index.html"><img src="../assets/icon.png" alt="AIしくみラボ"><span>AIしくみラボ</span></a>
+    <div class="mast-edition">調査更新: 2026-12-26 / 32フィード・8領域バランス監査</div>
+  </div>
+  <nav class="mast-nav" aria-label="主要ナビゲーション"><a href="../index.html">トップ</a><a href="../articles.html" aria-current="page">記事一覧</a><a href="../glossary.html">AI用語辞典</a><a href="../links.html">リンク集</a><a href="../policy.html">運営方針・PR表記</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="bread"><a href="../index.html">トップ</a> / <a href="../articles.html">記事一覧</a> / 2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）</div>
+  <article class="prose-wrap">
+    <span class="badge ">無料解説</span>
+    <span style="font-size:12px;color:#4b5565;margin-left:8px;">確認日: 2026-12-22</span>
+    <p style="margin:14px 0;"><img src="../assets/vol1.png" alt="2026年12月の3大AI最新まとめ（ChatGPT・Claude・Gemini比較）"></p>
+    <h1>【創刊号】2026年12月の3大AI最新まとめ｜ChatGPT・Claude・Geminiを一次情報×図解で使い分ける</h1>
+<blockquote><strong>本記事について</strong>: 2026年12月22日時点で確認した公式発表・主要報道をもとに整理しています。価格・提供条件・キャンペーン期限は変わる可能性があるため、導入時は各社公式ページでご確認ください。</blockquote>
+<blockquote><strong>プロモーション表記</strong>: 本記事には現在アフィリエイトリンクは含まれていません。今後、検証済み書籍やツールの紹介リンク（<code>#PR</code>）を追加する場合は冒頭に明記します。</blockquote>
+<hr>
+<h2>はじめに：なぜ「AIしくみラボ」を始めたのか</h2>
+<p>AIのニュースは毎週のように出てきます。</p>
+<p>「新しいモデルが出た」「ベンチマークが更新された」「エージェントがすごい」……追いかけるだけでも大変ですし、英語の公式発表ばかりで実務にどう活かせばいいか迷ってしまいます。</p>
+<p>そこで <strong>AIしくみラボ</strong> では、次の3つを約束して情報発信と学習を続けていきます。</p>
+<ol>
+<li><strong>一次情報（公式発表・論文・主要報道）を必ず確認し、出典を明記する</strong></li>
+<li><strong>「何がすごいか」だけでなく、「条件・注意点・限界」もセットで書く</strong></li>
+<li><strong>自分でも実際に試しながら、図解と自分の言葉で残す</strong></li>
+</ol>
+<p>創刊号のこの記事では、2026年12月22日時点の主要アップデートと、今すぐ押さえるべき安全ニュースを1ページにまとめました。</p>
+<hr>
+<h2>目次</h2>
+<ol>
+<li>まず結論：2026年末の3大AI「使い分け早見表」</li>
+<li>注目① Anthropic「Claude Sonnet 5.6 / Opus 5.6」</li>
+<li>注目② OpenAI「GPT-Live-1.2（全二重ビデオ）」と「Intelligent UI」</li>
+<li>注目③ Google DeepMind「Gemini Live 1 / Duplex 1」と「Gemini Helium」</li>
+<li>注目④ 【安全注意】AIエージェント「偽スキル」問題と3原則</li>
+<li>重要用語を3行で復習（ミニ用語辞典）</li>
+<li>今日30分で試せる3ステップ＆今後の予定</li>
+</ol>
+<hr>
+<h2>1. まず結論：2026年末の3大AI「使い分け早見表」</h2>
+<p>2026年12月のアップデートを俯瞰すると、キーワードは <strong>「音声・画面共有」「軽量モデルとの分業」「安全性」</strong> の3つです。</p>
+<div class='table-wrap'><table><thead><tr><th>比較項目</th><th>OpenAI（ChatGPT系）</th><th>Anthropic（Claude系）</th><th>Google（Gemini系）</th></tr></thead><tbody>
+<tr><td><strong>今月の注目</strong></td><td>GPT-Live-1.2 / Intelligent UI / GPT-6.2 Cyber</td><td>Claude Sonnet・Opus 5.6 / 3D機能 / 2倍枠案内</td><td>Gemini Live 1・Duplex 1 / Gemini Helium</td></tr>
+<tr><td><strong>得意な場面</strong></td><td>画面を見せながらの相談、音声壁打ち、汎用調査</td><td>長時間の実装、長文構成・論理整理、複雑な編集</td><td>高速・大量処理との分業、日常Tips活用</td></tr>
+<tr><td><strong>初心者の一手</strong></td><td>個人情報なしの画面で1回だけ相談してみる</td><td>文章構成やスクリプト作成を1タスク任せる</td><td>軽量モデルで要約・分類を切り出して試す</td></tr>
+<tr><td><strong>注意点</strong></td><td>画面共有時の映り込み対策が必須</td><td>増量枠の終了日時・条件は公式で都度確認</td><td>公式発表値と自分の実測体感を分けて判断</td></tr>
+</tbody></table></div>
+<p><strong>結論：「どれか1つ最強」を選ぶより、作業の性質で使い分ける方が、時間も費用も節約できます。</strong></p>
+<hr>
+<h2>2. 注目① Anthropic「Claude Sonnet 5.6 / Opus 5.6」</h2>
+<p>2026年12月21日（現地時間）、Anthropicが <code>Claude Sonnet 5.6</code> と <code>Claude Opus 5.6</code> を公開しました。解説記事（Simon Willison）やTechCrunchの報道では、前世代と同じ価格帯を維持しながら能力が大きく向上し、3D作成機能も強化されたと紹介されています。</p>
+<p>また、国内報道（ITmedia AI+、2026-12-22）では、有料ユーザー向けに利用枠を2倍にする年末年始キャンペーンも伝えられています。</p>
+<ul>
+<li><strong>実務でのポイント</strong>: 記事構成・長文推敲・コード改修など「途中で文脈を崩したくない長めの作業」に強みがあります。</li>
+<li><strong>注意点</strong>: ベンチマーク評価や期間限定の利用枠増量は変更される可能性があります。課金・運用設計の前に、必ずAnthropic公式の案内を確認しましょう。</li>
+</ul>
+<hr>
+<h2>3. 注目② OpenAI「GPT-Live-1.2（全二重ビデオ）」と「Intelligent UI」</h2>
+<p>OpenAIは2026年12月18日、フルデュプレックス（全二重）ビデオに対応した <code>GPT-Live-1.2</code> を発表しました。これにより、ChatGPTやAPI上で「相手が共有した画面や映像を見ながら、同時に聞いて自然に返す」リアルタイム体験が可能になります。</p>
+<p>さらに同日公開の技術解説では、ChatGPT内で回答に応じて操作しやすい画面を返す <code>Intelligent UI</code> のアーキテクチャも紹介されました。</p>
+<ul>
+<li><strong>実務でのポイント</strong>: 「この画面のどこを押せばいい？」「この資料の表どう直そう？」といった、文字で説明しにくい相談が一気にラクになります。</li>
+<li><strong>注意点</strong>: カメラや画面を共有するときは、<strong>氏名・メールアドレス・顧客情報・APIキーが映っていないか事前に確認する習慣</strong>が不可欠です。また、機能によっては有料プラン等の条件があるため公式ページで確認してください。</li>
+</ul>
+<p>*(補足: 2026年12月21日には脆弱性研究特化の <code>GPT-6.2 Cyber</code> も限定アクセス <code>Daybreak Red</code> で発表されています。一般ユーザー向けの汎用モデルとは別枠の提供である点に注意が必要です。)*</p>
+<hr>
+<h2>4. 注目③ Google DeepMind「Gemini Live 1 / Duplex 1」と「Gemini Helium」</h2>
+<p>Google DeepMindは2026年12月17日に自然な会話モデル <code>Gemini Live 1</code> / <code>Gemini Live Duplex 1</code> を公開。また、2026年12月8日には <code>Gemini Helium</code> を発表しています。12月22日にはGoogle AI公式ブログで「2026年の便利なTips・プロンプト70選」も公開されました。</p>
+<ul>
+<li><strong>実務でのポイント</strong>: OpenAIと同様に対話のリアルタイム性が高まっている一方、注目すべきは <strong>「軽量・高速モデル（Helium等）」と「上位モデル」の分業</strong> です。</li>
+<li><strong>考え方</strong>: 簡単な要約・分類・下書きは速くて安いモデルへ、複雑な設計や最終精査は上位モデルへ。この「2段運用」を意識するだけで、待ち時間とコストを大きく減らせます。</li>
+</ul>
+<hr>
+<h2>5. 注目④ 【安全注意】AIエージェント「偽スキル」問題と3原則</h2>
+<p>最新機能と同じくらい大切なのが安全面です。2026年12月22日のCNET Japan報道（セキュリティ企業JFrogの12月21日公表に基づく）によると、AIエージェント向けスキルの配布サイト「skills.sh」で、Windows端末からパスワードなどを盗む偽スキルが一時ランキング首位に立っていました。</p>
+<p>これからのAIは「答えるだけ」ではなく、ツールやPC操作に関わるようになります。以下の3原則を必ず守ってください。</p>
+<ol>
+<li><strong>公式配布元・信頼できる公開元だけを使う</strong>（人気ランキング1位＝安全ではない）</li>
+<li><strong>導入前にコマンドや権限を確認する</strong>（読めない難読化スクリプトは実行しない）</li>
+<li><strong>APIキーやパスワードをエージェントから分離する</strong></li>
+</ol>
+<hr>
+<h2>6. 重要用語を3行で復習（ミニ用語辞典）</h2>
+<div class='table-wrap'><table><thead><tr><th>用語</th><th>やさしい一言定義</th><th>実務での出番</th></tr></thead><tbody>
+<tr><td><strong>フルデュプレックス（全二重）</strong></td><td>順番待ちせず、人間のように自然な間や割り込みで話せる通信・会話方式</td><td>画面共有相談・音声壁打ち</td></tr>
+<tr><td><strong>Intelligent UI / A2UI</strong></td><td>文字の長文の代わりに、ボタンや表などの操作画面をAIが直接返す仕組み</td><td>迷わない選択・入力UI</td></tr>
+<tr><td><strong>AIエージェント</strong></td><td>質問に答えるだけでなく、手順を考えてツールを使いタスクを進めるAI</td><td>調査・定型処理の半自動化</td></tr>
+<tr><td><strong>プロンプトインジェクション</strong></td><td>外部文章やスキルに仕込んだ悪意ある指示でAIを誤動作させる攻撃</td><td>連携・拡張機能の安全確認</td></tr>
+</tbody></table></div>
+<hr>
+<h2>7. 今日30分で試せる3ステップ（＆次回予告）</h2>
+<p>ニュースを読むだけで終わらせず、まずは1つだけ手を動かしてみるのが一番の近道です。</p>
+<ol>
+<li><strong>15分比較</strong>: 普段の定型タスク1つを、2つ以上のAIに投げて「どこが違ったか」をメモする</li>
+<li><strong>10分体験</strong>: 個人情報なしの画面で、音声または画像添付の相談を1回試してみる</li>
+<li><strong>5分点検</strong>: 今使っているAI連携・拡張機能が公式元かどうかを確認する</li>
+</ol>
+<h3>次回予告（準備中）</h3>
+<p>実務での使い分けをさらに深掘りし、<strong>「コピペで使える比較プロンプト集・失敗例と修正版・2段運用コスト早見シート」</strong> をまとめた実践ガイドを公開予定です。</p>
+<blockquote><strong>学習・発信を続けるために</strong>: X・Instagram・YouTube でも毎週、一次情報×図解で要約を投稿しています。比較表を見返したい方は、ぜひスキ・フォロー・ブックマークで残してください。</blockquote>
+<hr>
+<h2>出典一覧（2026-12-22 確認）</h2>
+<ul>
+<li>OpenAI: <a href='https://openai.com/index/introducing-gpt-live-1-2' target='_blank' rel='noopener noreferrer'>Introducing GPT-Live-1.2 with full-duplex video</a>（2026-12-18）</li>
+<li>OpenAI: <a href='https://openai.com/index/how-we-built-intelligent-ui' target='_blank' rel='noopener noreferrer'>How we built Intelligent UI in ChatGPT</a>（2026-12-18）</li>
+<li>OpenAI: <a href='https://openai.com/index/introducing-gpt-6-2-cyber' target='_blank' rel='noopener noreferrer'>Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak</a>（2026-12-21）</li>
+<li>Google DeepMind: <a href='https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/' target='_blank' rel='noopener noreferrer'>Introducing Gemini Live 1 and Gemini Live Duplex 1</a>（2026-12-17）</li>
+<li>Google DeepMind: <a href='https://deepmind.google/blog/introducing-gemini-helium/' target='_blank' rel='noopener noreferrer'>Introducing Gemini Helium</a>（2026-12-08）</li>
+<li>Google AI: <a href='https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/' target='_blank' rel='noopener noreferrer'>70 of our most helpful tips and prompts of 2026</a>（2026-12-22）</li>
+<li>Simon Willison: <a href='https://simonwillison.net/2026/Dec/21/claude-5-6/' target='_blank' rel='noopener noreferrer'>Claude 5.6 Sonnet and Opus</a>（2026-12-22）</li>
+<li>TechCrunch AI: <a href='https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/' target='_blank' rel='noopener noreferrer'>Anthropic releases new Sonnet and Opus models with enhanced 3D skills</a>（2026-12-22）</li>
+<li>ITmedia AI+: <a href='https://www.itmedia.co.jp/aiplus/article/2612/22/2000004276/' target='_blank' rel='noopener noreferrer'>年末年始は「Claude」の利用枠が2倍に</a>（2026-12-22）</li>
+<li>ITmedia AI+: <a href='https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/' target='_blank' rel='noopener noreferrer'>OpenAI、セキュリティ特化「GPT-6.2 Cyber」発表</a>（2026-12-22）</li>
+<li>CNET Japan: <a href='https://japan.cnet.com/article/35256802/' target='_blank' rel='noopener noreferrer'>「Claude Code」「Codex」の偽スキルが人気1位に</a>（2026-12-22）</li>
+</ul>
+    <h2>あわせて読みたい記事</h2>
+    <ul><li><a href='02-8domains-summary.html'>1社に偏らない「8領域AI最新総覧」（全8分野×一次情報）</a></li><li><a href='03-year-end-2026.html'>2026年末AI総まとめ＆2027年に押さえるべき8領域の注目点</a></li><li><a href='04-ai-books-guide.html'>AI初心者におすすめの学習ジャンル＆書籍の選び方</a></li><li><a href='05-ai-tools-guide.html'>AI業務効率化・発信ツールの比較と選び方ガイド</a></li></ul>
+  </article>
+</main>
+<footer class="site-ft"><div class="wrap ft-row">
+  <div><strong>AIしくみラボ</strong> ／ 一次情報ベース・8領域バランスAIリサーチ（更新: 2026-12-26 22:20 JST）</div>
+  <div><a href="../policy.html">運営方針・プライバシー・#PR表記</a> ／ 価格・仕様は各社公式をご確認ください</div>
+</div></footer>
+</body>
+</html>

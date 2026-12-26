@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI用語辞典｜AIしくみラボ</title>
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #0c1524;
+    --slate: #4b5565;
+    --signal: #1e40af;
+    --verify: #047857;
+    --ochre: #b45309;
+    --rule: #d8dee9;
+    --rule-strong: #0c1524;
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", Georgia, serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--signal); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Masthead */
+  .masthead {
+    background: var(--surface);
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .mast-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .mast-brand:hover { text-decoration: none; }
+  .mast-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rule); }
+  .mast-brand span { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .mast-edition { font-size: 12px; color: var(--slate); }
+  .mast-nav {
+    display: flex;
+    gap: 24px;
+    padding: 11px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mast-nav a { color: var(--ink); white-space: nowrap; }
+  .mast-nav a[aria-current="page"] { color: var(--signal); border-bottom: 2px solid var(--signal); padding-bottom: 3px; }
+
+  /* Asymmetric Editorial Lead */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1.38fr 0.92fr;
+    gap: 40px;
+    padding: 40px 0 36px;
+    border-bottom: 2px solid var(--ink);
+    align-items: start;
+  }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; } }
+  .lead-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.28;
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .lead-copy {
+    color: var(--slate);
+    margin: 0 0 24px;
+    max-width: 58ch;
+    font-size: 15px;
+  }
+
+  /* Interactive 30s AI Selector (signature moment) */
+  .diag-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--signal);
+    padding: 20px 22px;
+  }
+  .diag-head { font-weight: 700; font-size: 14px; margin: 0 0 12px; color: var(--ink); }
+  .diag-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .diag-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .diag-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .diag-result {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .diag-result { grid-template-columns: 1fr; } }
+  .diag-pick { font-family: var(--serif); font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--signal); margin: 0 0 6px; }
+  .diag-meta { font-size: 13px; color: var(--slate); margin: 0; }
+  .diag-prompt {
+    background: var(--paper);
+    border-left: 3px solid var(--verify);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+
+  /* Audit Ledger */
+  .ledger {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+  }
+  .ledger-title { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+  .ledger-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .stat-lbl { font-size: 11px; color: var(--slate); }
+  .bar-row { margin-bottom: 9px; font-size: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--ink); }
+  .bar-track { height: 6px; background: #e8ecf2; }
+  .bar-fill { height: 100%; background: var(--verify); }
+
+  /* Sections */
+  section.block { padding: 36px 0; border-bottom: 1px solid var(--rule); }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sec-sub { font-size: 13px; color: var(--slate); margin: 0; }
+
+  /* Stream filter & rows */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .f-btn {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--slate);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .f-btn.active { background: var(--signal); color: #fff; border-color: var(--signal); }
+  .stream-list { background: var(--surface); border: 1px solid var(--rule); }
+  .stream-row {
+    display: grid;
+    grid-template-columns: 224px 1fr 140px;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    font-size: 14px;
+  }
+  .stream-row:last-child { border-bottom: none; }
+  @media (max-width: 720px) { .stream-row { grid-template-columns: 1fr; gap: 4px; } }
+  .dom-label { font-size: 12px; font-weight: 700; color: var(--verify); }
+  .src-meta { font-size: 12px; color: var(--slate); text-align: right; }
+  @media (max-width: 720px) { .src-meta { text-align: left; } }
+
+  /* Editorial Article List */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 760px) { .art-grid { grid-template-columns: 1fr; } }
+  .art-item {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .art-item img { width: 100%; height: auto; border: 1px solid var(--rule); }
+  .art-item h3 { font-family: var(--serif); font-size: 19px; line-height: 1.4; margin: 0; }
+  .art-item p { margin: 0; font-size: 13.5px; color: var(--slate); }
+  .badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border: 1px solid var(--verify);
+    color: var(--verify);
+    background: #ecfdf5;
+  }
+  .badge.paid { border-color: var(--ochre); color: var(--ochre); background: #fffbeb; }
+  .badge.pr { border-color: #9f1239; color: #9f1239; background: #fff1f2; }
+
+  /* Tables & prose */
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--paper); color: var(--ink); font-weight: 700; }
+
+  .prose-wrap { max-width: 760px; margin: 30px auto; background: var(--surface); border: 1px solid var(--rule); padding: 34px 36px; }
+  @media (max-width: 640px) { .prose-wrap { padding: 22px 18px; } }
+  .prose-wrap h1 { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 32px); line-height: 1.35; margin: 10px 0 18px; }
+  .prose-wrap h2 { font-family: var(--serif); font-size: 21px; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .prose-wrap h3 { font-size: 16px; margin: 20px 0 8px; }
+  .prose-wrap blockquote { margin: 16px 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--ochre); font-size: 13.5px; color: var(--slate); }
+  .prose-wrap pre { background: var(--ink); color: #e2e8f0; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .prose-wrap code { background: var(--paper); padding: 1px 5px; font-size: 0.92em; }
+  .prose-wrap pre code { background: transparent; padding: 0; }
+  .prose-wrap img { max-width: 100%; height: auto; border: 1px solid var(--rule); }
+  .bread { font-size: 12px; color: var(--slate); margin-top: 20px; }
+
+  details { background: var(--surface); border: 1px solid var(--rule); padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+
+  footer.site-ft {
+    margin-top: 32px;
+    padding: 28px 0 36px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--slate);
+  }
+  .ft-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <div class="mast-top">
+    <a class="mast-brand" href="index.html"><img src="assets/icon.png" alt="AIしくみラボ"><span>AIしくみラボ</span></a>
+    <div class="mast-edition">調査更新: 2026-12-26 / 32フィード・8領域バランス監査</div>
+  </div>
+  <nav class="mast-nav" aria-label="主要ナビゲーション"><a href="index.html">トップ</a><a href="articles.html">記事一覧</a><a href="glossary.html" aria-current="page">AI用語辞典</a><a href="links.html">リンク集</a><a href="policy.html">運営方針・PR表記</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="block" style="border-bottom:none;">
+    <h1 style="font-family:var(--serif);font-size:28px;margin:0 0 8px;">AI用語辞典（25語・検索対応）</h1>
+    <p style="font-size:13.5px;color:#4b5565;margin:0 0 16px;">専門用語を「やさしい一言定義」と「実務での出番」で整理しています。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+      <input id="q" type="search" placeholder="用語・説明で検索（例: MCP, 物理AI, 量子化）" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--rule);font-size:14px;background:#fff;" />
+      <select id="cat" style="padding:10px 12px;border:1px solid var(--rule);font-size:14px;background:#fff;"><option value="">すべてのカテゴリ</option><option value='AIエージェント'>AIエージェント</option><option value='ハードウェア・ロボ'>ハードウェア・ロボ</option><option value='ビジネス導入'>ビジネス導入</option><option value='モデル・API'>モデル・API</option><option value='安全・ガバナンス'>安全・ガバナンス</option><option value='政策・法規制'>政策・法規制</option><option value='画像・動画・音声AI'>画像・動画・音声AI</option><option value='論文・研究'>論文・研究</option><option value='開発・業務時短'>開発・業務時短</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>用語</th><th>カテゴリ</th><th>やさしい一言定義</th><th>実務での出番</th></tr></thead><tbody id="tbody"><tr data-cat='AIエージェント'><td><strong>AIエージェント</strong><br><small style='color:#4b5565'>AI Agent</small></td><td><span class='badge'>AIエージェント</span></td><td>質問に答えるだけでなく、手順を考えてツールやブラウザを使い、仕事を一通りやり切るAI</td><td>調査・資料作成・データ集計・定型入力の半自動化</td></tr><tr data-cat='モデル・API'><td><strong>コンテキストウィンドウ</strong><br><small style='color:#4b5565'>Context Window</small></td><td><span class='badge'>モデル・API</span></td><td>AIが1回の会話で同時に机の上に広げられるメモや資料の量（例: 1Mトークン＝本数冊分）</td><td>長いPDFや議事録・コード全体を丸ごと読み込んで横断分析</td></tr><tr data-cat='モデル・API'><td><strong>トークン単価</strong><br><small style='color:#4b5565'>Token Pricing</small></td><td><span class='badge'>モデル・API</span></td><td>AIが文字を読み書きする単位（トークン）あたりの料金。入力と出力で価格が違う</td><td>業務で軽量モデルと上位モデルを使い分けてコストを抑える</td></tr><tr data-cat='モデル・API'><td><strong>Adaptive Thinking</strong><br><small style='color:#4b5565'>適応的思考</small></td><td><span class='badge'>モデル・API</span></td><td>問題の難しさに応じてAIが「考える深さ（努力量）」を自動で調整する仕組み</td><td>簡単な要約は速く、複雑な設計や検証はじっくり推論させる</td></tr><tr data-cat='AIエージェント'><td><strong>MCP</strong><br><small style='color:#4b5565'>Model Context Protocol</small></td><td><span class='badge'>AIエージェント</span></td><td>AIと外部アプリ・データベース・ファイルを同じルールでつなぐ共通コンセント規格</td><td>カレンダー・ファイル・タスク管理・社内ツールとの安全な連携</td></tr><tr data-cat='開発・業務時短'><td><strong>RAG</strong><br><small style='color:#4b5565'>検索拡張生成</small></td><td><span class='badge'>開発・業務時短</span></td><td>AIが自分の記憶だけで答えず、先に最新資料や社内メモを検索してから根拠つきで答える方式</td><td>誤情報の軽減、独自マニュアル回答ボット、最新ニュース整理</td></tr><tr data-cat='開発・業務時短'><td><strong>Semantic Caching</strong><br><small style='color:#4b5565'>意味ベースキャッシュ</small></td><td><span class='badge'>開発・業務時短</span></td><td>文言が完全一致しなくても「意味がほぼ同じ質問」なら保存済みの回答を再利用する仕組み</td><td>問い合わせボットや大規模AIアプリのAPIコスト削減・応答高速化</td></tr><tr data-cat='画像・動画・音声AI'><td><strong>フルデュプレックス音声AI</strong><br><small style='color:#4b5565'>Full-Duplex Voice</small></td><td><span class='badge'>画像・動画・音声AI</span></td><td>トランシーバーのように順番待ちせず、人間と同じように自然な間や割り込みで話せる音声AI</td><td>語学練習・英会話翻訳・ハンズフリーでのブレインストーミング</td></tr><tr data-cat='AIエージェント'><td><strong>A2UI</strong><br><small style='color:#4b5565'>Agent-to-UI Protocol</small></td><td><span class='badge'>AIエージェント</span></td><td>AIが長文テキストの代わりに、ボタン・選択カード・入力フォーム等の操作画面を直接返す規格</td><td>入力ミスが減る業務フォーム、予約・比較・診断アプリの動的生成</td></tr><tr data-cat='モデル・API'><td><strong>ファインチューニング</strong><br><small style='color:#4b5565'>Fine-tuning</small></td><td><span class='badge'>モデル・API</span></td><td>既製のAIモデルに特定の口調・書式・専門例を追加で学ばせて、専用仕様に仕上げること</td><td>定型レポートの出力安定化、特定業界の分類精度向上</td></tr><tr data-cat='安全・ガバナンス'><td><strong>ハルシネーション</strong><br><small style='color:#4b5565'>Hallucination（幻覚）</small></td><td><span class='badge'>安全・ガバナンス</span></td><td>AIがもっともらしい口調で、実際には存在しない事実や間違った数値を生成してしまう現象</td><td>発信前に一次情報・公式URL・数値を人が裏取りする必須理由</td></tr><tr data-cat='安全・ガバナンス'><td><strong>プロンプトインジェクション</strong><br><small style='color:#4b5565'>Prompt Injection</small></td><td><span class='badge'>安全・ガバナンス</span></td><td>外部Webページやメールに仕込まれた悪意ある指示をAIが読み、本来の命令を上書きしてしまう攻撃</td><td>AIエージェントにメール・ブラウザ操作を任せる際の権限分離</td></tr><tr data-cat='開発・業務時短'><td><strong>ローカルLLM</strong><br><small style='color:#4b5565'>Local LLM</small></td><td><span class='badge'>開発・業務時短</span></td><td>クラウドに送信せず、自分のPCや手元サーバーの中だけで動かすAIモデル</td><td>社外秘メモの下書き・オフライン環境・ランニングコスト抑制</td></tr><tr data-cat='論文・研究'><td><strong>SLM</strong><br><small style='color:#4b5565'>Small Language Model</small></td><td><span class='badge'>論文・研究</span></td><td>用途を絞って軽量・高速・低価格に設計された小型言語モデル</td><td>スマホ端末内処理、分類・要約・タグ付けの大量バッチ処理</td></tr><tr data-cat='画像・動画・音声AI'><td><strong>マルチモーダル</strong><br><small style='color:#4b5565'>Multimodal AI</small></td><td><span class='badge'>画像・動画・音声AI</span></td><td>文字だけでなく、画像・音声・動画・画面共有をまとめて理解し出力できるAIの性質</td><td>画面を見せながらの設定相談、写真からのメモ起こし、図解検品</td></tr><tr data-cat='ハードウェア・ロボ'><td><strong>エッジAI（On-Device LLM）</strong><br><small style='color:#4b5565'>Edge AI</small></td><td><span class='badge'>ハードウェア・ロボ</span></td><td>クラウドへ通信せず、スマホやノートPCなど端末そのものの上で動かすAI</td><td>オフライン翻訳・秘密メモ処理・待機時間ゼロの補助</td></tr><tr data-cat='開発・業務時短'><td><strong>量子化（Quantization）</strong><br><small style='color:#4b5565'>Quantization</small></td><td><span class='badge'>開発・業務時短</span></td><td>モデルの数値の細かさを少し丸めて、品質を保ちながら容量とメモリ使用量を減らす圧縮技術</td><td>16GBメモリPCでも7B〜8BクラスのローカルLLMを実用動作させる</td></tr><tr data-cat='論文・研究'><td><strong>Agentic RL</strong><br><small style='color:#4b5565'>エージェント強化学習</small></td><td><span class='badge'>論文・研究</span></td><td>AIエージェントが実際に行った手順の成功・失敗ログを使って、次の判断を賢くする学習法</td><td>業務ワークフローや分析エージェントの継続改善</td></tr><tr data-cat='ハードウェア・ロボ'><td><strong>世界モデル（World Model）</strong><br><small style='color:#4b5565'>World Model</small></td><td><span class='badge'>ハードウェア・ロボ</span></td><td>動画や物理の動きから「次に世界がどう変化するか」を予測するAIの内部モデル</td><td>ロボット操作・シミュレーション・空間映像生成</td></tr><tr data-cat='政策・法規制'><td><strong>ディープフェイク識別ラベル</strong><br><small style='color:#4b5565'>Media Labeling / Provenance</small></td><td><span class='badge'>政策・法規制</span></td><td>AIが生成・編集した画像や動画であることを視聴者に明示する表示・メタデータ規格</td><td>SNS投稿時のAIラベル設定・各国の法規制（CA州等）への対応</td></tr><tr data-cat='安全・ガバナンス'><td><strong>独立第三者評価（METR等）</strong><br><small style='color:#4b5565'>Third-Party Evaluation</small></td><td><span class='badge'>安全・ガバナンス</span></td><td>開発企業自身ではなく、外部の専門機関がモデルの安全性や監視体制を客観テストすること</td><td>企業発表のベンチマークを鵜呑みにせず信頼度を判断する基準</td></tr><tr data-cat='開発・業務時短'><td><strong>APIゲートウェイ</strong><br><small style='color:#4b5565'>AI API Gateway</small></td><td><span class='badge'>開発・業務時短</span></td><td>複数のAIモデルや画像生成APIを1つの窓口・請求先でまとめて呼び出す中継サービス</td><td>モデル障害時の切り替え、コスト比較、マルチモーダルAPI統合</td></tr><tr data-cat='ハードウェア・ロボ'><td><strong>Closed-Loop制御</strong><br><small style='color:#4b5565'>閉ループ制御</small></td><td><span class='badge'>ハードウェア・ロボ</span></td><td>結果（センサーや画面）を毎瞬見直しながら行動を微修正し続ける制御方式</td><td>ロボットの掴む動作・自動運転・PC画面操作エージェント</td></tr><tr data-cat='ビジネス導入'><td><strong>ETL移行自動化</strong><br><small style='color:#4b5565'>Legacy ETL Migration</small></td><td><span class='badge'>ビジネス導入</span></td><td>古いデータ集約・変換処理（ETL）をAIエージェントの助けで新基盤へ移す業務活用</td><td>大企業・情シス部門の移行コストと期間削減</td></tr><tr data-cat='ハードウェア・ロボ'><td><strong>物理AI（Physical AI）</strong><br><small style='color:#4b5565'>Physical AI</small></td><td><span class='badge'>ハードウェア・ロボ</span></td><td>画面の中の文字処理にとどまらず、ロボットや機械を通じて現実世界に働きかけるAI</td><td>倉庫・小売店頭の案内・清掃ロボット・製造ライン自動化</td></tr></tbody></table></div>
+  </section>
+</main>
+<script>
+const q = document.getElementById('q'), cat = document.getElementById('cat'), rows = [...document.querySelectorAll('#tbody tr')];
+function filter() {
+  const kw = q.value.trim().toLowerCase(), cv = cat.value;
+  rows.forEach(r => {
+    const okCat = !cv || r.dataset.cat === cv;
+    const okKw = !kw || r.innerText.toLowerCase().includes(kw);
+    r.style.display = (okCat && okKw) ? '' : 'none';
+  });
+}
+q.addEventListener('input', filter); cat.addEventListener('change', filter);
+</script>
+<footer class="site-ft"><div class="wrap ft-row">
+  <div><strong>AIしくみラボ</strong> ／ 一次情報ベース・8領域バランスAIリサーチ（更新: 2026-12-26 22:20 JST）</div>
+  <div><a href="policy.html">運営方針・プライバシー・#PR表記</a> ／ 価格・仕様は各社公式をご確認ください</div>
+</div></footer>
+</body>
+</html>
